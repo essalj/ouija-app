@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spirit Board AI - Talk to the Other Side</title>
+    <meta name="description" content="Experience the supernatural. Ask questions to spirits through our AI-powered virtual ouija board.">
+    <meta property="og:title" content="Spirit Board AI - My Session">
+    <meta property="og:description" content="I just had a terrifying session on Spirit Board AI...">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="candle-flicker"></div>
+
+    <div class="container">
+        <header>
+            <h1>Spirit Board</h1>
+            <p class="tagline">Discover who—or what—you're speaking to...</p>
+            <button id="audio-toggle" class="audio-toggle" title="Toggle ambient sound">
+                <span class="audio-on">&#128266;</span>
+                <span class="audio-off">&#128263;</span>
+            </button>
+        </header>
+
+        <div class="session-counter">
+            <span id="sessions-remaining">5</span> free sessions remaining today
+            <button id="upgrade-btn" class="upgrade-btn">Unlock Unlimited</button>
+        </div>
+
+        <div class="session-timer" id="session-timer">
+            <span class="timer-label">Time Remaining</span>
+            <span class="timer-display" id="timer-display">5:00</span>
+        </div>
+
+        <div class="board-container">
+            <div class="board">
+                <div class="board-header">
+                    <span class="sun">YES</span>
+                    <span class="board-title">SPIRIT BOARD</span>
+                    <span class="moon">NO</span>
+                </div>
+
+                <div class="alphabet">
+                    <div class="row">
+                        <span data-letter="A">A</span>
+                        <span data-letter="B">B</span>
+                        <span data-letter="C">C</span>
+                        <span data-letter="D">D</span>
+                        <span data-letter="E">E</span>
+                        <span data-letter="F">F</span>
+                        <span data-letter="G">G</span>
+                        <span data-letter="H">H</span>
+                        <span data-letter="I">I</span>
+                        <span data-letter="J">J</span>
+                        <span data-letter="K">K</span>
+                        <span data-letter="L">L</span>
+                        <span data-letter="M">M</span>
+                    </div>
+                    <div class="row">
+                        <span data-letter="N">N</span>
+                        <span data-letter="O">O</span>
+                        <span data-letter="P">P</span>
+                        <span data-letter="Q">Q</span>
+                        <span data-letter="R">R</span>
+                        <span data-letter="S">S</span>
+                        <span data-letter="T">T</span>
+                        <span data-letter="U">U</span>
+                        <span data-letter="V">V</span>
+                        <span data-letter="W">W</span>
+                        <span data-letter="X">X</span>
+                        <span data-letter="Y">Y</span>
+                        <span data-letter="Z">Z</span>
+                    </div>
+                </div>
+
+                <div class="numbers">
+                    <span data-letter="1">1</span>
+                    <span data-letter="2">2</span>
+                    <span data-letter="3">3</span>
+                    <span data-letter="4">4</span>
+                    <span data-letter="5">5</span>
+                    <span data-letter="6">6</span>
+                    <span data-letter="7">7</span>
+                    <span data-letter="8">8</span>
+                    <span data-letter="9">9</span>
+                    <span data-letter="0">0</span>
+                </div>
+
+                <div class="goodbye">GOODBYE</div>
+
+                <div class="planchette" id="planchette">
+                    <div class="planchette-window"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="interaction-area">
+            <div class="current-message">
+                <span id="spirit-message"></span>
+                <span class="cursor">|</span>
+            </div>
+
+            <div class="suggested-questions" id="suggested-questions">
+                <button class="suggestion" data-question="Who are you?">Who are you?</button>
+                <button class="suggestion" data-question="Where are you?">Where are you?</button>
+                <button class="suggestion" data-question="Are you human?">Are you human?</button>
+                <button class="suggestion" data-question="Give me a clue">Give me a clue</button>
+            </div>
+
+            <form id="question-form">
+                <input
+                    type="text"
+                    id="question-input"
+                    placeholder="Ask the spirits a question..."
+                    maxlength="200"
+                    autocomplete="off"
+                >
+                <button type="button" id="voice-btn" class="voice-btn" title="Speak your question">
+                    <span class="mic-icon">&#127908;</span>
+                    <span class="mic-listening">&#128308;</span>
+                </button>
+                <button type="submit" id="ask-btn">
+                    <span class="btn-text">Summon Answer</span>
+                    <span class="btn-loading">Channeling...</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="transcript-section">
+            <h2>Session Transcript</h2>
+            <div id="transcript"></div>
+            <div class="transcript-actions">
+                <button id="share-btn" class="action-btn" disabled>Share Session</button>
+                <button id="new-session-btn" class="action-btn">New Session</button>
+            </div>
+        </div>
+
+        <div class="warning">
+            <p>For entertainment purposes only. But then again... that's what they want you to think.</p>
+        </div>
+
+        <!-- Ad placeholder -->
+        <div class="ad-container" id="ad-container">
+            <div class="ad-placeholder">
+                <span>Advertisement</span>
+            </div>
+        </div>
+
+        <footer>
+            <p>Spirit Board AI &copy; 2024</p>
+            <p class="yt-plug">More scary stories on <a href="#" id="youtube-link" target="_blank">our YouTube channel</a></p>
+        </footer>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="modal" id="share-modal">
+        <div class="modal-content">
+            <h2>Share Your Session</h2>
+            <p>Copy this transcript to share your terrifying experience:</p>
+            <textarea id="share-text" readonly></textarea>
+            <div class="modal-actions">
+                <button id="copy-btn">Copy to Clipboard</button>
+                <button id="close-modal" class="secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upgrade Modal -->
+    <div class="modal" id="upgrade-modal">
+        <div class="modal-content">
+            <h2>Unlock Unlimited Sessions</h2>
+            <p class="upgrade-pitch">Remove all limits and commune with the spirits whenever you desire.</p>
+            <ul class="benefits">
+                <li>Unlimited daily sessions</li>
+                <li>No advertisements</li>
+                <li>Extended spirit responses</li>
+                <li>Priority connection to the other side</li>
+            </ul>
+            <div class="price">$3<span>/month</span></div>
+            <button id="checkout-btn" class="checkout-btn">Unlock Now</button>
+            <button id="close-upgrade" class="secondary">Maybe Later</button>
+        </div>
+    </div>
+
+    <!-- Séance Name Ritual -->
+    <div class="seance-overlay" id="seance-overlay">
+        <div class="seance-ritual">
+            <div class="candle-glow"></div>
+            <h2 class="seance-title flicker">The Séance Begins</h2>
+            <p class="seance-text">You've made contact with a spirit. Ask questions to discover who—or what—you're speaking to.</p>
+            <p class="seance-warning flicker-slow">But first... offer your name.</p>
+            <div class="seance-input-wrapper">
+                <input type="text" id="seance-name" class="seance-input" placeholder="Speak your name..." maxlength="20" autocomplete="off">
+            </div>
+            <button id="begin-seance" class="seance-btn" disabled>
+                <span class="btn-text">Enter the Circle</span>
+            </button>
+            <p class="seance-disclaimer">By entering, you accept whatever follows.</p>
+        </div>
+    </div>
+
+    <!-- Screen Glitch Overlay -->
+    <div class="glitch-overlay" id="glitch-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

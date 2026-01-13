@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Premium - Spirit Board AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: #0a0a0c;
+            color: #e8dcc4;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 500px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #c4a35a;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(196, 163, 90, 0.3);
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: rgba(232, 220, 196, 0.8);
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(145deg, #3d2317, #2c1810);
+            border: 2px solid #c4a35a;
+            color: #c4a35a;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 30px rgba(196, 163, 90, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .loading {
+            display: none;
+            margin-top: 1rem;
+            color: rgba(232, 220, 196, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">&#9760;</div>
+        <h1>The Spirits Welcome You</h1>
+        <p>Your premium access has been activated. You now have unlimited communion with the other side.</p>
+        <a href="/" class="btn" id="continue-btn">Begin Your Session</a>
+        <p class="loading" id="loading">Activating your premium access...</p>
+    </div>
+
+    <script>
+        // Activate premium status
+        document.addEventListener('DOMContentLoaded', () => {
+            const state = JSON.parse(localStorage.getItem('spiritBoardState') || '{}');
+            state.isPremium = true;
+            localStorage.setItem('spiritBoardState', JSON.stringify(state));
+        });
+    </script>
+</body>
+</html>
